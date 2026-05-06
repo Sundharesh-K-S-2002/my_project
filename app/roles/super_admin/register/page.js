@@ -169,6 +169,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "../../../lib/utils";
+import { Mail, Lock, User } from "lucide-react";
 
 export default function RegisterPage() {
   const [fields, setFields] = useState([]);
@@ -245,88 +246,94 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      
-      {/* Card */}
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-6">
-        
-        {/* Header */}
-        <div className="text-center mb-6">
-          <h1 className="text-2xl font-semibold text-gray-800">
-            Register
-          </h1>
-          <p className="text-sm text-gray-500">
-            Create your account
-          </p>
-        </div>
+  <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 px-4">
 
-        {/* Message */}
-        {message.text && (
-          <div
-            className={cn(
-              "mb-4 p-3 rounded text-sm text-center",
-              message.type === "success"
-                ? "bg-green-100 text-green-700"
-                : "bg-red-100 text-red-700"
-            )}
-          >
-            {message.text}
-          </div>
-        )}
-
-        {/* Loading */}
-        {loading ? (
-          <p className="text-center text-gray-500">Loading...</p>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            
-            {fields.map((field, index) => (
-              <div key={index}>
-                
-                {/* Label */}
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  {field.label}
-                </label>
-
-                {/* Input */}
-                {field.type === "select" ? (
-                  <select
-                    name={field.name}
-                    value={formData[field.name] || ""}
-                    onChange={handleChange}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                  >
-                    <option value="">Select {field.label}</option>
-                    {field.options?.map((opt, i) => (
-                      <option key={i} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                ) : (
-                  <input
-                    type={field.type || "text"}
-                    name={field.name}
-                    value={formData[field.name] || ""}
-                    placeholder={`Enter ${field.label?.toLowerCase()}`}
-                    onChange={handleChange}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                  />
-                )}
-              </div>
-            ))}
-
-            {/* Button */}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-blue-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition"
-            >
-              {isSubmitting ? "Processing..." : "Register"}
-            </button>
-          </form>
-        )}
-      </div>
+  {/* Card */}
+  <div className="w-full max-w-xl bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.08)] p-10 border border-gray-200">
+    
+    {/* Header */}
+    <div className="text-center mb-8">
+      <h1 className="text-4xl font-bold text-blue-600 tracking-tight">
+        Create Account
+      </h1>
+      <p className="text-gray-500 mt-2 text-sm">
+        Get started with your account 🚀
+      </p>
     </div>
-  );
+
+    {/* Form */}
+    <form className="space-y-5">
+
+      {fields.map((field, index) => (
+        <div key={index} className="space-y-1">
+          
+          {/* Label */}
+          <label className="text-sm font-medium text-gray-700">
+            {field.label}
+          </label>
+
+          {/* Input */}
+          <div className="flex items-center rounded-xl border border-gray-300 bg-white px-4 py-2.5 
+                          shadow-sm transition-all duration-200
+                          focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100">
+            
+            {/* Icon (clean style) */}
+            <span className="text-gray-400 mr-3">
+              {field.name === "email" && "✉️"}
+              {field.name === "password" && "🔒"}
+              {field.name === "name" && "👤"}
+              {field.name === "phone" && "📱"}
+              {!["email","password","name","phone"].includes(field.name) && "🧾"}
+            </span>
+
+            {field.type === "select" ? (
+              <select
+                name={field.name}
+                value={formData[field.name] || ""}
+                onChange={handleChange}
+                className="w-full bg-transparent outline-none text-sm text-gray-800"
+              >
+                <option value="">Select {field.label}</option>
+                {field.options?.map((opt, i) => (
+                  <option key={i} value={opt}>{opt}</option>
+                ))}
+              </select>
+            ) : (
+              <input
+                type={field.type || "text"}
+                name={field.name}
+                value={formData[field.name] || ""}
+                placeholder={`Enter ${field.label.toLowerCase()}`}
+                onChange={handleChange}
+                className="w-full bg-transparent outline-none text-sm text-gray-800 placeholder-gray-400"
+              />
+            )}
+          </div>
+        </div>
+      ))}
+
+      {/* Button */}
+      <button
+        type="submit"
+        className="w-full py-3 rounded-xl font-semibold text-white text-sm
+                   bg-gradient-to-r from-blue-600 to-indigo-600
+                   hover:from-blue-700 hover:to-indigo-700
+                   shadow-md hover:shadow-lg
+                   transition-all duration-300 active:scale-[0.98]"
+      >
+        Create Account
+      </button>
+
+      {/* Footer */}
+      <p className="text-center text-sm text-gray-500">
+        Already have an account?
+        <span className="text-blue-600 font-medium cursor-pointer hover:underline ml-1">
+          Login
+        </span>
+      </p>
+
+    </form>
+  </div>
+</div>
+);
 }
